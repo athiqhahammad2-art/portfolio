@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attar Athiqh Ahammad — AI / ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10160f;
+    --bg-raised: #161d14;
+    --line: #2a3527;
+    --wheat: #e8b84b;
+    --wheat-dim: #a3833a;
+    --sage: #8fae6f;
+    --cream: #f1efe4;
+    --cream-dim: #b9bcac;
+    --danger: #d97a5f;
+    --radius: 3px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'JetBrains Mono', monospace;
+    line-height:1.6;
+  }
+  h1,h2,h3, .display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+  a{ color: var(--wheat); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  ::selection{ background: var(--wheat); color: #10160f; }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- top scan bar ---------- */
+  .scanbar{
+    position:sticky; top:0; z-index:50;
+    background: rgba(16,22,15,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+  .scanbar .wrap{ display:flex; align-items:center; justify-content:space-between; height:48px; }
+  .scan-id{ color: var(--sage); }
+  .scan-nav{ display:flex; gap:22px; }
+  .scan-nav a{ color: var(--cream-dim); font-size:12px; }
+  .scan-nav a:hover{ color: var(--wheat); text-decoration:none; }
+  .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background: var(--sage); margin-right:8px; box-shadow:0 0 6px var(--sage); animation: pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  /* ---------- hero ---------- */
+  .hero{ padding: 96px 0 64px; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
+  .eyebrow{ color: var(--wheat); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:18px; }
+  .hero h1{ font-size: clamp(38px,6vw,64px); margin:0 0 20px; color:var(--cream); font-weight:700; max-width: 780px; }
+  .hero h1 span{ color: var(--sage); }
+  .hero p.sub{ max-width:560px; color: var(--cream-dim); font-size:15px; margin-bottom:36px; }
+  .hero-links{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--wheat-dim); color: var(--wheat);
+    padding:10px 18px; font-size:13px; border-radius: var(--radius);
+    font-family:'JetBrains Mono', monospace;
+    transition: all .15s ease;
+  }
+  .btn:hover{ background: var(--wheat); color:#10160f; text-decoration:none; }
+  .btn.ghost{ border-color: var(--line); color: var(--cream-dim); }
+  .btn.ghost:hover{ background: var(--bg-raised); color: var(--cream); }
+
+  /* scanline decoration */
+  .scan-decoration{
+    position:absolute; right:-60px; top:20px; width:340px; height:340px;
+    border:1px solid var(--line); border-radius:6px; opacity:.5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scan-decoration::before{
+    content:""; position:absolute; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--sage), transparent);
+    animation: scanmove 3.2s linear infinite;
+  }
+  @keyframes scanmove{ 0%{ top:6%; } 100%{ top:94%; } }
+  .scan-readout{ font-size:11px; color: var(--sage); text-align:center; }
+  .scan-readout b{ font-size:26px; color: var(--wheat); display:block; font-family:'Space Grotesk',sans-serif; }
+
+  @media (max-width:760px){ .scan-decoration{ display:none; } }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 64px 0; border-bottom:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
+  .section-head .idx{ color: var(--wheat-dim); font-size:13px; }
+  .section-head h2{ font-size:22px; margin:0; color:var(--cream); }
+
+  /* ---------- project cards (field reports) ---------- */
+  .report{
+    background: var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 26px;
+    overflow:hidden;
+  }
+  .report-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding: 22px 26px 0;
+    gap: 20px; flex-wrap:wrap;
+  }
+  .report-head h3{ font-size:19px; margin:0 0 8px; color: var(--cream); }
+  .report-tag{ font-size:11px; color: var(--sage); border:1px solid var(--sage); padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .report-body{ padding: 14px 26px 26px; }
+  .report-body p{ color: var(--cream-dim); font-size:14px; max-width: 640px; }
+  .metric-row{ display:flex; gap: 28px; flex-wrap:wrap; margin: 18px 0 20px; padding: 16px 0; border-top:1px dashed var(--line); border-bottom:1px dashed var(--line); }
+  .metric{ min-width:110px; }
+  .metric b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:22px; color: var(--wheat); }
+  .metric span{ font-size:11px; color: var(--cream-dim); text-transform:uppercase; letter-spacing:.06em; }
+  .stack-tags{ display:flex; flex-wrap:wrap; gap:8px; margin: 16px 0 20px; }
+  .stack-tags span{ font-size:11.5px; color: var(--cream-dim); background: var(--bg); border:1px solid var(--line); padding: 4px 10px; border-radius: 20px; }
+  .report-links{ display:flex; gap:16px; font-size:13px; }
+
+  /* ---------- stack / skills ---------- */
+  .skill-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 18px; }
+  .skill-block{ border:1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--bg-raised); }
+  .skill-block h4{ margin:0 0 10px; font-size:13px; color:var(--wheat); text-transform:uppercase; letter-spacing:.08em; font-family:'JetBrains Mono',monospace; }
+  .skill-block ul{ margin:0; padding:0; list-style:none; color: var(--cream-dim); font-size:13.5px; }
+  .skill-block li{ padding: 3px 0; }
+  .skill-block li::before{ content:"› "; color: var(--sage); }
+
+  /* ---------- timeline / about ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 1fr; gap: 48px; }
+  .about-grid p{ color: var(--cream-dim); font-size:14.5px; margin-bottom:14px; }
+  .fact-list{ font-size:13px; }
+  .fact-list div{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); color: var(--cream-dim); }
+  .fact-list div b{ color: var(--cream); font-weight:500; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- contact ---------- */
+  footer{ padding: 60px 0 80px; }
+  .contact-box{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+  .contact-box h2{ font-size: clamp(26px,4vw,38px); margin:0 0 10px; }
+  .contact-box p{ color: var(--cream-dim); font-size:14px; max-width:420px; }
+  .foot-note{ margin-top: 48px; color: var(--cream-dim); font-size:11.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+<div class="scanbar">
+  <div class="wrap">
+    <div class="scan-id"><span class="dot"></span>ATHIQH_AHAMMAD.PORTFOLIO / v1.0</div>
+    <div class="scan-nav">
+      <a href="#projects">projects</a>
+      <a href="#stack">stack</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI / ML · Entry-Level Engineer</div>
+    <h1>I build models that read <span>fields</span> and <span>ledgers</span> — not just data.</h1>
+    <p class="sub">Attar Athiqh Ahammad. Applied ML projects spanning computer vision, demand forecasting, and signal-based fault detection — built end-to-end, from model to dashboard.</p>
+    <div class="hero-links">
+      <a class="btn" href="https://github.com/athiqhahammad2-art" target="_blank">→ github/athiqhahammad2-art</a>
+      <a class="btn ghost" href="#projects">view projects</a>
+    </div>
+    <div class="scan-decoration">
+      <div class="scan-readout">DETECTION CONFIDENCE<b>95%+</b>crop disease classifier</div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">01</span><h2>Field reports — selected projects</h2></div>
+
+    <div class="report">
+      <div class="report-head">
+        <h3>Smart Farming — Crop Disease Detection</h3>
+        <span class="report-tag">computer vision</span>
+      </div>
+      <div class="report-body">
+        <p>An end-to-end system that classifies crop diseases from leaf images in real time, using transfer learning on MobileNetV2, then serves treatment recommendations through a web dashboard built for farmers.</p>
+        <div class="metric-row">
+          <div class="metric"><b>5+</b><span>disease classes</span></div>
+          <div class="metric"><b>95%+</b><span>model accuracy</span></div>
+          <div class="metric"><b>Flask</b><span>REST API</span></div>
+          <div class="metric"><b>Docker</b><span>containerized</span></div>
+        </div>
+        <div class="stack-tags">
+          <span>TensorFlow / Keras</span><span>MobileNetV2</span><span>Flask</span><span>SQLite</span><span>Docker Compose</span><span>HTML/CSS/JS</span>
+        </div>
+        <div class="report-links">
+          <a href="https://github.com/athiqhahammad2-art/-Agriculture-Smart-Farming---Computer-Vision-for-Crop-Disease-Detection-" target="_blank">↗ source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="report">
+      <div class="report-head">
+        <h3>Restaurant Demand Forecasting &amp; Inventory Optimization</h3>
+        <span class="report-tag">applied ML / forecasting</span>
+      </div>
+      <div class="report-body">
+        <p>A modular system that predicts restaurant demand and recommends inventory actions — reducing waste and stockouts through feature-engineered forecasting and classic inventory-optimization math (EOQ, safety stock, reorder points), exposed via API and an interactive dashboard.</p>
+        <div class="metric-row">
+          <div class="metric"><b>RF</b><span>random forest model</span></div>
+          <div class="metric"><b>EOQ</b><span>+ safety stock calc</span></div>
+          <div class="metric"><b>5</b><span>REST blueprints</span></div>
+          <div class="metric"><b>Streamlit</b><span>public demo</span></div>
+        </div>
+        <div class="stack-tags">
+          <span>Python</span><span>scikit-learn</span><span>Flask + SQLAlchemy</span><span>PostgreSQL</span><span>Redis</span><span>Streamlit / Plotly</span>
+        </div>
+        <div class="report-links">
+          <a href="https://github.com/athiqhahammad2-art/Food-Restaurant-Services---AI-DemandForecasting-and-Inventory-Optimization" target="_blank">↗ source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="report">
+      <div class="report-head">
+        <h3>Bearing Fault Detection System</h3>
+        <span class="report-tag">signal processing / deep learning</span>
+      </div>
+      <div class="report-body">
+        <p>A predictive-maintenance system that uses a 1D-CNN to detect bearing faults in real time from vibration signals — built as a final-year project, with a Streamlit interface for uploading audio/vibration samples and viewing frequency-domain analysis alongside model confidence.</p>
+        <div class="metric-row">
+          <div class="metric"><b>1D-CNN</b><span>signal classifier</span></div>
+          <div class="metric"><b>FFT</b><span>frequency analysis</span></div>
+          <div class="metric"><b>CWRU</b><span>bearing dataset</span></div>
+          <div class="metric"><b>Streamlit</b><span>interactive UI</span></div>
+        </div>
+        <div class="stack-tags">
+          <span>TensorFlow / Keras</span><span>Librosa</span><span>Streamlit</span><span>Signal Processing</span><span>Python</span>
+        </div>
+        <div class="report-links">
+          <a href="https://github.com/athiqhahammad2-art/final-year-project" target="_blank">↗ source</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">02</span><h2>Stack</h2></div>
+    <div class="skill-grid">
+      <div class="skill-block">
+        <h4>Languages</h4>
+        <ul><li>Python</li><li>SQL</li><li>JavaScript (basic)</li></ul>
+      </div>
+      <div class="skill-block">
+        <h4>ML / Data</h4>
+        <ul><li>TensorFlow / Keras</li><li>scikit-learn</li><li>Transfer learning (CNNs)</li><li>1D-CNNs for signal data</li><li>Feature engineering</li></ul>
+      </div>
+      <div class="skill-block">
+        <h4>Backend</h4>
+        <ul><li>Flask REST APIs</li><li>SQLAlchemy</li><li>PostgreSQL / SQLite / Redis</li></ul>
+      </div>
+      <div class="skill-block">
+        <h4>Tooling</h4>
+        <ul><li>Docker / Docker Compose</li><li>Streamlit</li><li>Librosa (audio/signal)</li><li>Git / GitHub</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">03</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an entry-level AI/ML engineer focused on building complete systems, not just notebooks. Each project here started as a model and was pushed all the way to a working API or interactive dashboard someone could actually click through — because I think that's the gap between a class project and a usable tool.</p>
+        <p>I'm currently looking for roles as a <b>Data Analyst</b> or junior <b>ML/AI Engineer</b>, and open to internships or entry-level positions where I can keep building things end-to-end.</p>
+      </div>
+      <div class="fact-list">
+        <div><span>Based in</span><b>India</b></div>
+        <div><span>Focus areas</span><b>Computer Vision, Forecasting, Signal ML</b></div>
+        <div><span>Looking for</span><b>Data Analyst / ML roles</b></div>
+        <div><span>GitHub</span><b>3 shipped projects</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>Open to Data Analyst and entry-level AI/ML roles — happy to walk through either project in more depth.</p>
+      </div>
+      <div class="hero-links">
+        <a class="btn" href="https://github.com/athiqhahammad2-art" target="_blank">→ GitHub</a>
+        <a class="btn ghost" href="mailto:your-email@example.com">→ Email (add yours)</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Attar Athiqh Ahammad — AI/ML Portfolio</span>
+      <span>Add LinkedIn + phone in the contact links above before sharing</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
